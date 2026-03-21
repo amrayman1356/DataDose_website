@@ -127,11 +127,18 @@ body {
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12), 0 12px 36px rgba(0, 0, 0, 0.08);
 }
 
-/* Section backgrounds */
 .section-gradient-1 {
   background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
 }
 
 .section-gradient-2 {
   background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+}
+
+.section-alt {
+  background-color: var(--color-slate-50);
+}
+
+.node-pulse {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
 }

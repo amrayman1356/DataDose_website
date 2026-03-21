@@ -6,49 +6,58 @@ import {
   ScanLine,
   RefreshCw,
   Lock,
-  Bot,
+  Activity,
+  Network,
 } from "lucide-react";
 
 const features = [
   {
-    icon: ShieldAlert,
-    title: "Drug Interaction Checker",
+    icon: Network,
+    title: "Knowledge Graph Integration",
     description:
-      "Detect dangerous drug combinations and alert healthcare providers in real-time before dispensing.",
+      "Visualize drug relationships, contraindications, and interaction pathways using our multi-node graph engine.",
     color: "from-teal-500 to-teal-600",
     bgLight: "bg-teal-50",
+  },
+  {
+    icon: ShieldAlert,
+    title: "Real-time Interaction Checker",
+    description:
+      "Automatically screen prescriptions against millions of known drug-drug, drug-disease, and drug-food interactions.",
+    color: "from-emerald-500 to-emerald-600",
+    bgLight: "bg-emerald-50",
   },
   {
     icon: ScanLine,
     title: "OCR Prescription Scanner",
     description:
-      "Upload and scan handwritten or printed prescriptions using advanced OCR technology.",
+      "Digitize handwritten or poorly printed prescriptions with 99.8% medical term recognition accuracy.",
     color: "from-cyan-500 to-cyan-600",
     bgLight: "bg-cyan-50",
   },
   {
-    icon: RefreshCw,
-    title: "Alternative Drug Finder",
+    icon: Activity,
+    title: "Reverse Symptom Detector",
     description:
-      "Suggest safer alternative medications based on patient history, allergies, and drug profiles.",
-    color: "from-emerald-500 to-emerald-600",
-    bgLight: "bg-emerald-50",
+      "Input a patient's unexpected symptom to instantly identify which of their current medications is the likely culprit.",
+    color: "from-indigo-500 to-indigo-600",
+    bgLight: "bg-indigo-50",
+  },
+  {
+    icon: RefreshCw,
+    title: "Smart Alternatives Engine",
+    description:
+      "When a danger is detected, AI immediately suggests the safest alternative within the same therapeutic class.",
+    color: "from-blue-500 to-blue-600",
+    bgLight: "bg-blue-50",
   },
   {
     icon: Lock,
-    title: "Controlled Drug Verification",
+    title: "Clinical Risk Stratification",
     description:
-      "Verify and track controlled substance prescriptions with regulatory compliance checks.",
+      "Alerts are intelligently color-coded to prevent alert fatigue, helping you focus only on critical interventions.",
     color: "from-teal-600 to-teal-700",
     bgLight: "bg-teal-50",
-  },
-  {
-    icon: Bot,
-    title: "AI Clinical Assistant",
-    description:
-      "An evidence-based clinical guidance system powered by medical knowledge graphs and AI.",
-    color: "from-indigo-500 to-indigo-600",
-    bgLight: "bg-indigo-50",
   },
 ];
 
@@ -57,7 +66,7 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
+      staggerChildren: 0.1,
     },
   },
 };
@@ -73,36 +82,35 @@ const itemVariants = {
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 bg-transparent relative">
-      {/* Decorative */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-teal-100/30 rounded-full blur-[120px] pointer-events-none" />
-
+    <section id="features" className="py-24 bg-white relative">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block text-teal-600 text-xs font-bold tracking-widest uppercase mb-3">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
+          <motion.span 
+            initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="inline-block text-teal-600 text-xs font-bold tracking-widest uppercase mb-3"
+          >
             Capabilities
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Features
-          </h2>
-          <p className="text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">
-            Futuristic, professional tools with soft shadows — built for modern
-            healthcare technology platforms.
-          </p>
-        </motion.div>
+          </motion.span>
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+            className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4"
+          >
+            Comprehensive Clinical Intelligence
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+            className="text-slate-500 text-lg leading-relaxed"
+          >
+            DataDose equips healthcare professionals with the exact tools needed to eliminate medication errors without slowing down clinical workflows.
+          </motion.p>
+        </div>
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {features.map((feature, i) => {
             const Icon = feature.icon;
@@ -111,19 +119,22 @@ export default function Features() {
                 key={i}
                 variants={itemVariants}
                 whileHover={{ y: -6, scale: 1.02 }}
-                className="glass-card rounded-2xl p-7 cursor-default group hover:shadow-xl transition-all duration-300"
+                className="bg-white border border-slate-100 rounded-2xl p-8 hover:shadow-xl hover:shadow-teal-500/5 transition-all duration-300 group"
               >
                 <div
-                  className={`w-12 h-12 rounded-xl ${feature.bgLight} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}
+                  className={`w-12 h-12 rounded-xl ${feature.bgLight} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}
                 >
                   <Icon className="w-6 h-6 text-teal-600" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-800 mb-2">
+                <h3 className="text-lg font-bold text-slate-800 mb-3">
                   {feature.title}
                 </h3>
-                <p className="text-sm text-slate-500 leading-relaxed">
+                <p className="text-sm text-slate-500 leading-relaxed mb-4">
                   {feature.description}
                 </p>
+                <a href="#interactive-demo" className="text-teal-600 text-xs font-bold uppercase tracking-wider group-hover:underline inline-flex items-center gap-1">
+                  See it in action <span className="text-lg leading-none">&rsaquo;</span>
+                </a>
               </motion.div>
             );
           })}

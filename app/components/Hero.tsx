@@ -1,256 +1,167 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
-
-function AICapsuleIllustration() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, delay: 0.3 }}
-      className="relative w-full max-w-lg mx-auto"
-    >
-      <svg viewBox="0 0 500 500" className="w-full h-auto animate-float" xmlns="http://www.w3.org/2000/svg">
-        {/* Background glow */}
-        <defs>
-          <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#14b8a6" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="capsuleGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#14b8a6" />
-            <stop offset="50%" stopColor="#0d9488" />
-            <stop offset="100%" stopColor="#0f766e" />
-          </linearGradient>
-          <linearGradient id="capsuleGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f0fdfa" />
-            <stop offset="50%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#ccfbf1" />
-          </linearGradient>
-          <linearGradient id="circuitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.2" />
-          </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        {/* Background glow circle */}
-        <circle cx="250" cy="250" r="200" fill="url(#bgGlow)" />
-
-        {/* Circuit board lines */}
-        <g stroke="url(#circuitGrad)" strokeWidth="1.5" fill="none" opacity="0.5">
-          <path d="M 120 180 L 180 180 L 180 140 L 220 140" strokeDasharray="4,4">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite" />
-          </path>
-          <path d="M 280 140 L 320 140 L 320 180 L 380 180" strokeDasharray="4,4">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite" />
-          </path>
-          <path d="M 150 320 L 200 320 L 200 360 L 250 360" strokeDasharray="4,4">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.5s" repeatCount="indefinite" />
-          </path>
-          <path d="M 250 360 L 300 360 L 300 320 L 350 320" strokeDasharray="4,4">
-            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.5s" repeatCount="indefinite" />
-          </path>
-          <path d="M 100 250 L 140 250 L 140 220 L 170 220" strokeDasharray="4,4">
-            <animate attributeName="stroke-dashoffset" from="80" to="0" dur="2s" repeatCount="indefinite" />
-          </path>
-          <path d="M 330 280 L 360 280 L 360 250 L 400 250" strokeDasharray="4,4">
-            <animate attributeName="stroke-dashoffset" from="80" to="0" dur="2s" repeatCount="indefinite" />
-          </path>
-        </g>
-
-        {/* Circuit nodes */}
-        <g fill="#14b8a6" opacity="0.6">
-          <circle cx="120" cy="180" r="4">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="380" cy="180" r="4">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="0.5s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="150" cy="320" r="4">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="1s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="350" cy="320" r="4">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" begin="1.5s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="100" cy="250" r="3">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="400" cy="250" r="3">
-            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" begin="0.9s" repeatCount="indefinite" />
-          </circle>
-        </g>
-
-        {/* Main capsule - teal half */}
-        <g filter="url(#glow)">
-          <rect x="170" y="180" width="80" height="140" rx="40" fill="url(#capsuleGrad1)" />
-          {/* Capsule shine */}
-          <ellipse cx="195" cy="230" rx="12" ry="40" fill="white" opacity="0.2" />
-        </g>
-
-        {/* Main capsule - white half */}
-        <g filter="url(#glow)">
-          <rect x="250" y="180" width="80" height="140" rx="40" fill="url(#capsuleGrad2)" stroke="#e2e8f0" strokeWidth="0.5" />
-          <ellipse cx="275" cy="230" rx="12" ry="40" fill="white" opacity="0.3" />
-        </g>
-
-        {/* Capsule divider line */}
-        <line x1="250" y1="185" x2="250" y2="315" stroke="#0d9488" strokeWidth="1.5" opacity="0.3" />
-
-        {/* Circuit pattern on capsule */}
-        <g stroke="#ffffff" strokeWidth="1" opacity="0.4" fill="none">
-          <path d="M 200 210 L 200 230 L 220 230" />
-          <path d="M 200 260 L 220 260 L 220 280" />
-          <circle cx="220" cy="230" r="2" fill="white" />
-          <circle cx="220" cy="280" r="2" fill="white" />
-        </g>
-        <g stroke="#0d9488" strokeWidth="1" opacity="0.3" fill="none">
-          <path d="M 280 210 L 280 230 L 300 230" />
-          <path d="M 280 260 L 300 260 L 300 280" />
-          <circle cx="300" cy="230" r="2" fill="#0d9488" />
-          <circle cx="300" cy="280" r="2" fill="#0d9488" />
-        </g>
-
-        {/* AI Label */}
-        <rect x="215" y="235" width="70" height="30" rx="15" fill="rgba(20,184,166,0.15)" stroke="#14b8a6" strokeWidth="1" />
-        <text x="250" y="255" textAnchor="middle" fill="#0f766e" fontSize="14" fontWeight="700" fontFamily="Inter, sans-serif">AI</text>
-
-        {/* Floating medical icons */}
-        {/* Top-left: Shield icon */}
-        <g transform="translate(130, 130)" opacity="0.7">
-          <rect width="36" height="36" rx="10" fill="white" stroke="#e2e8f0" strokeWidth="1" />
-          <path d="M 18 8 L 10 12 L 10 20 C 10 24 14 27 18 28 C 22 27 26 24 26 20 L 26 12 Z" fill="none" stroke="#14b8a6" strokeWidth="1.5" />
-          <path d="M 15 19 L 17 21 L 22 16" fill="none" stroke="#14b8a6" strokeWidth="1.5" />
-          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3s" repeatCount="indefinite" />
-        </g>
-
-        {/* Top-right: Brain/AI icon */}
-        <g transform="translate(340, 120)" opacity="0.7">
-          <rect width="40" height="40" rx="12" fill="white" stroke="#e2e8f0" strokeWidth="1" />
-          <text x="20" y="26" textAnchor="middle" fill="#14b8a6" fontSize="18" fontWeight="600">⚕</text>
-          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3.5s" repeatCount="indefinite" />
-        </g>
-
-        {/* Bottom-left: Pill bottle */}
-        <g transform="translate(100, 290)" opacity="0.7">
-          <rect width="36" height="36" rx="10" fill="white" stroke="#e2e8f0" strokeWidth="1" />
-          <rect x="12" y="10" width="12" height="4" rx="1" fill="#14b8a6" />
-          <rect x="10" y="14" width="16" height="14" rx="3" fill="#14b8a6" opacity="0.7" />
-          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2.8s" repeatCount="indefinite" />
-        </g>
-
-        {/* Right: DNA helix hint */}
-        <g transform="translate(370, 260)" opacity="0.7">
-          <rect width="36" height="36" rx="10" fill="white" stroke="#e2e8f0" strokeWidth="1" />
-          <path d="M 14 10 Q 22 16 14 22 Q 22 28 14 28" fill="none" stroke="#14b8a6" strokeWidth="1.5" />
-          <path d="M 22 10 Q 14 16 22 22 Q 14 28 22 28" fill="none" stroke="#0d9488" strokeWidth="1.5" />
-          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="3.2s" repeatCount="indefinite" />
-        </g>
-
-        {/* Scattered dots decoration */}
-        <g fill="#14b8a6" opacity="0.2">
-          <circle cx="160" cy="160" r="2" />
-          <circle cx="340" cy="160" r="2" />
-          <circle cx="140" cy="270" r="1.5" />
-          <circle cx="360" cy="350" r="1.5" />
-          <circle cx="200" cy="370" r="2" />
-          <circle cx="300" cy="150" r="1.5" />
-        </g>
-      </svg>
-    </motion.div>
-  );
-}
+import { MoveRight } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center bg-transparent pt-16 overflow-hidden">
-      {/* Decorative blobs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-teal-200/20 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-mint-200/20 rounded-full blur-3xl" />
+    <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden">
+      {/* Decorative background blurs */}
+      <div className="absolute top-20 left-10 w-96 h-96 bg-teal-200/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-sky-200/20 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Left: Text content */}
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-8 items-center relative z-10 w-full">
+        {/* Left: Text Content */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl"
         >
+          {/* Problem Statement Pill */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-semibold mb-6 tracking-wide"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 border border-red-100 text-red-600 text-xs font-semibold mb-6 shadow-sm"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse" />
-            AI-POWERED CLINICAL DECISION SUPPORT
+            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+            7,000+ DEATHS/YEAR FROM MEDICATION ERRORS
           </motion.div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-6">
+          {/* Main Headline */}
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-6">
             Smart Clinical Decision Support for{" "}
             <span className="bg-gradient-to-r from-teal-600 to-teal-400 bg-clip-text text-transparent">
               Safer Prescriptions
             </span>
           </h1>
 
+          {/* Value Proposition */}
           <p className="text-lg text-slate-500 leading-relaxed mb-8 max-w-xl">
-            A modern AI-powered clinical decision support system that helps
-            doctors and pharmacists analyze prescriptions, detect drug
-            interactions, and suggest safer alternatives.
+            A state-of-the-art AI platform that uses Knowledge Graphs and OCR to immediately detect dangerous drug interactions before they reach the patient.
           </p>
 
+          {/* CTAs */}
           <div className="flex flex-wrap gap-4">
             <motion.a
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              href="#"
-              className="inline-flex items-center gap-2 gradient-teal text-white font-semibold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-shadow text-sm"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              href="#interactive-demo"
+              className="inline-flex items-center justify-center gap-2 gradient-teal text-white font-semibold px-8 py-4 rounded-full shadow-lg shadow-teal-500/30 hover:shadow-xl transition-all text-sm w-full sm:w-auto"
             >
-              <Play className="w-4 h-4" />
               Get a Demo
             </motion.a>
             <motion.a
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              href="#features"
-              className="inline-flex items-center gap-2 bg-white text-slate-700 font-semibold px-7 py-3.5 rounded-full shadow-md border border-slate-200 hover:border-teal-300 hover:text-teal-600 transition-all text-sm"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              href="/login"
+              className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold px-8 py-4 rounded-full shadow-sm border border-slate-200 hover:border-teal-300 hover:text-teal-700 transition-all text-sm w-full sm:w-auto"
             >
-              Learn More
-              <ArrowRight className="w-4 h-4" />
+              Start Free Trial
+              <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </motion.a>
-          </div>
-
-          {/* Trust badges */}
-          <div className="mt-10 flex items-center gap-6 text-slate-400 text-xs">
-            <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
-              </svg>
-              HIPAA Compliant
-            </div>
-            <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
-              </svg>
-              FDA Ready
-            </div>
-            <div className="flex items-center gap-1.5">
-              <svg className="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
-              </svg>
-              99.9% Uptime
-            </div>
           </div>
         </motion.div>
 
-        {/* Right: Illustration */}
-        <AICapsuleIllustration />
+        {/* Right: Dashboard Mockup */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="relative lg:h-[500px] w-full flex items-center justify-center lg:justify-end"
+        >
+          {/* Main Mockup Card */}
+          <div className="dashboard-shadow rounded-2xl overflow-hidden bg-white border border-slate-200 w-full max-w-lg relative z-20">
+            {/* Header */}
+            <div className="bg-slate-50 border-b border-slate-100 px-4 py-3 flex items-center gap-3">
+              <div className="flex gap-1.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+              </div>
+              <div className="text-[10px] font-medium text-slate-400 bg-white px-3 py-1 rounded-md shadow-sm border border-slate-100 flex-1 text-center">
+                system.datadose.health / rx-analysis
+              </div>
+            </div>
+
+            {/* Body */}
+            <div className="p-5 space-y-4">
+              {/* Patient Info */}
+              <div className="flex justify-between items-start">
+                <div>
+                  <div className="text-sm font-bold text-slate-800">Sarah Johnson</div>
+                  <div className="text-xs text-slate-500">ID: PT-88291 • Age 45 • F</div>
+                </div>
+                <div className="px-2.5 py-1 bg-teal-50 text-teal-700 rounded text-[10px] font-bold">
+                  Status: Review
+                </div>
+              </div>
+
+              {/* Rx Input */}
+              <div className="bg-slate-50 border-l-2 border-teal-500 rounded p-3">
+                <div className="text-[10px] text-slate-400 font-semibold mb-1 uppercase tracking-widest">Scanned Prescription</div>
+                <div className="text-sm font-medium text-slate-700">1. Warfarin 5mg</div>
+                <div className="text-sm font-medium text-slate-700">2. Aspirin 81mg</div>
+              </div>
+
+              {/* Alert Card */}
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 1 }}
+                className="bg-red-50 border border-red-100 rounded-lg p-4 relative overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-16 h-16 bg-red-100 rounded-full blur-xl -mr-8 -mt-8" />
+                <div className="flex items-start gap-3 relative z-10">
+                  <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                    <span className="text-red-600 font-bold text-sm">!</span>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-red-700">CRITICAL INTERACTION DETECTED</h4>
+                    <p className="text-xs text-red-600 mt-1 leading-snug">
+                      Warfarin + Aspirin significantly increases the risk of bleeding. Concurrent use is generally contraindicated without strict clinical monitoring.
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Suggestion Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 1.5 }}
+                className="bg-emerald-50 border border-emerald-100 rounded-lg p-3 flex justify-between items-center"
+              >
+                <div>
+                  <div className="text-[10px] text-emerald-600 font-bold uppercase tracking-wider mb-0.5">AI Suggestion</div>
+                  <div className="text-sm font-medium text-slate-800">Switch Aspirin to Clopidogrel?</div>
+                </div>
+                <button className="text-xs font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-3 py-1.5 rounded-md shadow-sm transition-colors">
+                  Apply Fix
+                </button>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Floating Elements (Background) */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="absolute -right-6 top-1/4 bg-white p-3 rounded-xl shadow-xl border border-slate-100 z-30 hidden sm:flex items-center gap-3 animate-float"
+          >
+            <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center">
+              <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <div>
+              <div className="text-xs font-bold text-slate-700">Lab Results Synced</div>
+              <div className="text-[10px] text-slate-500">Updated 2m ago</div>
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
